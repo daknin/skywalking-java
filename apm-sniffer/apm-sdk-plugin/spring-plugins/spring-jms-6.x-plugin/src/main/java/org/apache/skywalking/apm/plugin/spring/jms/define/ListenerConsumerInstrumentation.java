@@ -24,15 +24,12 @@ import org.apache.skywalking.apm.agent.core.plugin.interceptor.ConstructorInterc
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.InstanceMethodsInterceptPoint;
 import org.apache.skywalking.apm.agent.core.plugin.interceptor.enhance.ClassInstanceMethodsEnhancePluginDefine;
 import org.apache.skywalking.apm.agent.core.plugin.match.ClassMatch;
-import org.apache.skywalking.apm.agent.core.plugin.match.MultiClassNameMatch;
 
 import static net.bytebuddy.matcher.ElementMatchers.named;
+import static net.bytebuddy.matcher.ElementMatchers.takesArguments;
+import static org.apache.skywalking.apm.agent.core.plugin.match.NameMatch.byName;
 
-public class MessageListenerInstrumentation extends ClassInstanceMethodsEnhancePluginDefine {
-
-    private static final String INTERCEPTOR_CLASS = "org.apache.skywalking.apm.plugin.spring.jms.MessageListenerInterceptor";
-    public static final String ENHANCE_CLASS = "org.springframework.jms.listener.AbstractMessageListenerContainer";
-    public static final String ENHANCE_METHOD = "doExecuteListener";
+public class ListenerConsumerInstrumentation extends ClassInstanceMethodsEnhancePluginDefine {
 
     @Override
     public ConstructorInterceptPoint[] getConstructorsInterceptPoints() {
@@ -45,12 +42,12 @@ public class MessageListenerInstrumentation extends ClassInstanceMethodsEnhanceP
                 new InstanceMethodsInterceptPoint() {
                     @Override
                     public ElementMatcher<MethodDescription> getMethodsMatcher() {
-                        return named(ENHANCE_METHOD);
+                        return named("doExecuteListener").and(takesArguments(0));
                     }
 
                     @Override
                     public String getMethodsInterceptor() {
-                        return INTERCEPTOR_CLASS;
+                        return "org.apache.skywalking.apm.plugin.spring.jms.DoExecuteMethodInterceptor";
                     }
 
                     @Override
@@ -63,6 +60,6 @@ public class MessageListenerInstrumentation extends ClassInstanceMethodsEnhanceP
 
     @Override
     protected ClassMatch enhanceClass() {
-        return MultiClassNameMatch.byMultiClassMatch(ENHANCE_CLASS);
+        return byName("org.springframework.jms.listener.AbstractMessageListenerContainer");
     }
 }

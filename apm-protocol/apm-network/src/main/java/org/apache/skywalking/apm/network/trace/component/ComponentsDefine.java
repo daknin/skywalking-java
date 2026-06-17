@@ -295,4 +295,7 @@ public class ComponentsDefine {
 
     public static final OfficialComponent SPRING_AI = new OfficialComponent(178, "spring-ai");
 
+    public static final OfficialComponent JMS_CONSUMER = new OfficialComponent(179, "jms-consumer");
+
+
 }

@@ -13,4 +13,4 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-spring-jms-6.x=org.apache.skywalking.apm.plugin.spring.jms.define.MessageListenerInstrumentation
+spring-jms-6.x=org.apache.skywalking.apm.plugin.spring.jms.define.ListenerConsumerInstrumentation
